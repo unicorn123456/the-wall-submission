@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+ö name: wall-config
+^X
+ labels:
+ app.kubernetes.io/part-of: the-wall
+data:
+ DB_HOST: "wall-db"
+ DB_PORT: "5432"
+ DB_NAME: "walldb"

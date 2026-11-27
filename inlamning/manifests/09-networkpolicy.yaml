@@ -1,0 +1,16 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-db-from-web
+spec:
+  podSelector:
+    matchLabels:
+      app: wall-db
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: wall-web
+    ports:
+    - protocol: TCP
+      port: 5432

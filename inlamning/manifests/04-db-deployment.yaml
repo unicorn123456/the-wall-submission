@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wall-db
+  labels:
+    app.kubernetes.io/part-of: the-wall
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wall-db
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: wall-db
+        app.kubernetes.io/part-of: the-wall
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: db
+        image: postgres:15-alpine
+        env:
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: wall-db-secret
+              key: DB_USER
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: wall-db-secret
+              key: DB_PASSWORD
+        - name: POSTGRES_DB
+          value: "walldb"
+        - name: PGDATA
+          value: "/var/lib/postgresql/data/pgdata"
+        ports:
+        - containerPort: 5432
+        volumeMounts:
+        - name: wall-db-data
+          mountPath: /var/lib/postgresql/data
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 999
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+      volumes:
+      - name: wall-db-data
+        persistentVolumeClaim:
+          claimName: wall-db-data
