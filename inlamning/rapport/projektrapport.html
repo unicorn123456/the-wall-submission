@@ -4,34 +4,34 @@
 <meta charset="UTF-8">
 <title>The Wall — Project Report</title>
 <style>
-  @page { size: A4; margin: 14mm 15mm; }
+  @page { size: A4; margin: 13mm 14mm; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     color: #17202a;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10.2pt;
-    line-height: 1.32;
+    font-size: 9.6pt;
+    line-height: 1.27;
   }
   .page { break-after: page; page-break-after: always; }
   .page:last-child { break-after: auto; page-break-after: auto; }
-  h1 { font-size: 21pt; margin: 0 0 5pt; color: #123b5d; }
+  h1 { font-size: 20pt; margin: 0 0 5pt; color: #123b5d; }
   h2 {
-    font-size: 14pt;
-    margin: 0 0 7pt;
+    font-size: 13.5pt;
+    margin: 0 0 6pt;
     color: #123b5d;
-    border-bottom: 1.2pt solid #7f9db9;
+    border-bottom: 1pt solid #7f9db9;
     padding-bottom: 3pt;
   }
-  h3 { font-size: 11pt; margin: 7pt 0 3pt; color: #1f4e79; }
-  p { margin: 0 0 5pt; }
-  ul, ol { margin: 2pt 0 6pt 17pt; padding: 0; }
+  h3 { font-size: 10.8pt; margin: 6pt 0 3pt; color: #1f4e79; }
+  p { margin: 0 0 4.5pt; }
+  ul { margin: 2pt 0 5pt 16pt; padding: 0; }
   li { margin-bottom: 2pt; }
   table {
     width: 100%;
     border-collapse: collapse;
-    margin: 4pt 0 7pt;
-    font-size: 8.8pt;
+    margin: 4pt 0 6pt;
+    font-size: 8.4pt;
   }
   th, td {
     border: 0.5pt solid #9aa5b1;
@@ -40,15 +40,15 @@
     text-align: left;
   }
   th { background: #eaf0f6; }
-  code { font-family: monospace; font-size: 8.7pt; }
-  .meta { font-size: 9.5pt; }
+  code { font-family: monospace; font-size: 8.3pt; }
+  .meta { font-size: 9pt; }
   .diagram {
     padding: 6pt;
-    margin: 5pt 0 7pt;
+    margin: 5pt 0 6pt;
     background: #f2f5f8;
     border: 0.6pt solid #9aa5b1;
     font-family: monospace;
-    font-size: 8.8pt;
+    font-size: 8.5pt;
     text-align: center;
   }
   .note {
@@ -61,7 +61,7 @@
     border-left-color: #a04b00;
     background: #fff5e8;
   }
-  .small { font-size: 8.8pt; }
+  .small { font-size: 8.3pt; }
 </style>
 </head>
 <body>
@@ -78,39 +78,39 @@
 </table>
 
 <h2>1. Architecture and process model</h2>
-<p>The Wall was deployed as two cooperating workloads: a stateless Flask web tier and a stateful PostgreSQL database. The request path is:</p>
+<p>The Wall was deployed as a stateless Flask web tier and a stateful PostgreSQL database. The request path is:</p>
 <div class="diagram">
 HTTPS client → edge Route → wall-web Service:80 → Gunicorn Pods:8080<br>
 → wall-db Service:5432 → one PostgreSQL Pod → persistent volume
 </div>
-<p>The web Pods render HTML, validate form input and execute SQL through psycopg. They contain no persistent message state and therefore can be replaced or scaled independently. The database Pod owns the PostgreSQL process and its data files. OKD supplies scheduling, Service DNS, the Route, probes, HPA, network policy enforcement and persistent-volume attachment.</p>
+<p>The web Pods render HTML, validate form input and execute SQL through psycopg. They contain no persistent message state, so they can be replaced and scaled independently. The database Pod owns PostgreSQL and its data files. OKD supplies scheduling, Service DNS, routing, probes, HPA, network-policy enforcement and volume attachment.</p>
 
 <h3>Containers compared with virtual machines</h3>
-<p>Containers share the host kernel and isolate processes with mechanisms such as namespaces and cgroups. A virtual machine normally virtualizes hardware and runs a complete guest operating system. Containers therefore generally start faster and require less storage and memory. This does not make them equivalent security boundaries: kernel, node and cluster configuration remain important. In this project, OKD’s restricted security context and non-root runtime identity were observed directly rather than assumed from the image.</p>
+<p>Containers share the host kernel and isolate processes using mechanisms such as namespaces and cgroups. A virtual machine normally virtualizes hardware and runs a complete guest operating system. Containers therefore generally start faster and require less storage and memory. They are not equivalent security boundaries, however: node configuration, kernel security and cluster privileges remain important.</p>
 
-<h3>Gunicorn and database initialization</h3>
-<p><code>start.sh</code> first imports the application and calls <code>initialize()</code>, then replaces itself with Gunicorn using <code>exec</code>. This is necessary because importing <code>app:app</code> does not execute the application’s <code>if __name__ == "__main__"</code> block. Initialization runs <code>CREATE TABLE IF NOT EXISTS messages</code>, so it works with both an empty and an populated database.</p>
-<p>Gunicorn uses two <code>gthread</code> workers with two threads each and listens on <code>0.0.0.0:8080</code>. This was a laboratory choice to provide concurrency while limiting the number of potential database connections per Pod; it is not presented as a universal optimum. Initialization retries 30 times. With a connection timeout of up to three seconds and a two-second pause, retries alone can take approximately 150 seconds. The 360-second web startup probe therefore provides more room than a short fixed delay.</p>
-<p>An isolated V1 test used a temporary empty PVC and the v1 image. PostgreSQL logged successful <code>initdb</code> and readiness, while web logged <code>Database initialized</code>. SQL showed the <code>messages</code> table with zero rows. A v1 POST returned HTTP 200 and SQL confirmed one matching row. Temporary resources were deleted, while the original <code>wall-db-data</code> remained Bound (<code>tester/bevis/v1-empty-db-init.txt</code>).</p>
+<h3>Gunicorn and initialization</h3>
+<p><code>start.sh</code> calls <code>initialize()</code> before starting Gunicorn with <code>exec</code>. This is necessary because importing <code>app:app</code> does not execute the application’s <code>if __name__ == "__main__"</code> block. Initialization runs <code>CREATE TABLE IF NOT EXISTS messages</code>, so it works with both an empty and a populated database.</p>
+<p>Gunicorn’s master process manages two <code>gthread</code> workers, each configured with two threads. The workers handle HTTP requests on <code>0.0.0.0:8080</code>. This was a laboratory choice to provide concurrency while limiting database demand; it is not claimed to be a universal optimum.</p>
+<p>Initialization retries 30 times. Timeouts and sleeps alone can take approximately 150 seconds, excluding other processing. The web startup probe therefore allows 360 seconds. An isolated V1 test used a temporary empty PVC without mounting the original submission volume. PostgreSQL logged successful <code>initdb</code> and readiness, while web logged <code>Database initialized</code>. SQL initially showed the <code>messages</code> table with zero rows. A v1 POST returned HTTP 200 and SQL subsequently confirmed one matching row. Temporary resources were deleted and the original <code>wall-db-data</code> remained Bound (<code>v1-empty-db-init.txt</code>).</p>
 </section>
 
 <section class="page">
 <h2>2. Configuration, identity and security</h2>
 
 <h3>Runtime identity</h3>
-<p>Both running components reported UID <code>1001330000</code>, not UID 0. OKD assigned this identity under <code>restricted-v2</code>; the images must therefore tolerate an arbitrary non-root UID rather than depend on a fixed local username. Group ID 0 was also reported, but that does not make the process UID 0. Both Pod and container configuration included <code>runAsNonRoot: true</code>, <code>RuntimeDefault</code> seccomp, <code>allowPrivilegeEscalation: false</code> and removal of all capabilities. The database entrypoint emitted a non-fatal <code>chmod</code> warning, but initialization and subsequent operation succeeded, demonstrating compatibility with the assigned identity.</p>
+<p>Both running components reported UID <code>1001330000</code>, not UID 0. OKD assigned this identity under <code>restricted-v2</code>. Group ID 0 was also reported, but that does not make the process UID 0. The configuration included <code>runAsNonRoot: true</code>, <code>RuntimeDefault</code> seccomp, <code>allowPrivilegeEscalation: false</code> and removal of all capabilities. The database entrypoint emitted a non-fatal <code>chmod</code> warning, but initialization and operation succeeded with the assigned identity.</p>
 
 <h3>ConfigMap and Secret</h3>
-<p><code>wall-config</code> supplies <code>DB_HOST=wall-db</code>, <code>DB_PORT=5432</code> and <code>DB_NAME=walldb</code>. <code>wall-db-secret</code> supplies <code>DB_USER</code> and <code>DB_PASSWORD</code>. The web Deployment maps these directly to the application variables. The database maps them to <code>POSTGRES_USER</code> and <code>POSTGRES_PASSWORD</code>, while <code>POSTGRES_DB</code> comes from the ConfigMap. This separates non-sensitive topology from credentials and gives both components the same intended configuration.</p>
-<p>A Secret is not by itself a complete secrets-management system. RBAC, API access and cluster storage protection remain necessary. Password files were kept outside the repository, and evidence contains references rather than credential values. Configuration values are read into the application at process start: changing a ConfigMap or Secret does not update an already-running process. Incident 2 demonstrated this directly, so a controlled web rollout restart is required after such changes.</p>
+<p><code>wall-config</code> supplies <code>DB_HOST=wall-db</code>, <code>DB_PORT=5432</code> and <code>DB_NAME=walldb</code>. <code>wall-db-secret</code> supplies <code>DB_USER</code> and <code>DB_PASSWORD</code>. Web maps these directly to application variables. The database maps them to <code>POSTGRES_USER</code> and <code>POSTGRES_PASSWORD</code>, while <code>POSTGRES_DB</code> comes from the ConfigMap.</p>
+<p>A Secret is not a complete secrets-management system by itself; RBAC and protection of cluster storage remain necessary. Credentials must not be committed to Git. An earlier committed password is treated as exposed and must not be reused. Configuration values are read at process start: changing a ConfigMap or Secret does not update an already-running process. Incident 2 demonstrated this, so a controlled web restart is required after such changes.</p>
 
-<h3>Network isolation</h3>
-<p>The only NetworkPolicy selects database Pods with <code>app=wall-db</code> and permits ingress on TCP 5432 only from Pods labelled <code>app=wall-web</code> in the same project. NetworkPolicies are additive; this policy does not make the web Pods generally inaccessible. A temporary client with different labels reached the web Service and received HTTP 200 from <code>/health</code>, but its new direct connection to <code>wall-db:5432</code> timed out within five seconds. A web Pod successfully executed SQL through the same database Service.</p>
-<p>This complements PostgreSQL authentication rather than replacing it. A user with elevated project rights could read Secrets, exec into Pods, change labels, Service selectors or NetworkPolicies. Consequently, the policy is not a defence against a project administrator; least-privilege RBAC remains essential.</p>
+<h3>Network isolation and authentication</h3>
+<p>The NetworkPolicy selects database Pods with <code>app=wall-db</code> and permits ingress on TCP 5432 only from Pods labelled <code>app=wall-web</code> in the same project. It does not isolate the web Pods generally. A temporary client with different labels reached the web Service and received HTTP 200 from <code>/health</code>, but its new direct connection to <code>wall-db:5432</code> timed out within five seconds. A web Pod successfully executed SQL through the database Service.</p>
+<p>NetworkPolicy complements PostgreSQL authentication rather than replacing it. A user with elevated project rights could read Secrets, exec into Pods, change labels, Service selectors or NetworkPolicies. The policy therefore does not protect against a project administrator; least-privilege RBAC remains essential.</p>
 
-<h3>TLS and web access</h3>
-<p>The Route uses edge termination and <code>insecureEdgeTerminationPolicy: Redirect</code>. Certificate-verified HTTPS returned 200 without <code>-k</code>, and plain HTTP returned 302 with an HTTPS destination. Edge termination means TLS ends at the router; router-to-Pod traffic is HTTP unless separately protected.</p>
-<p>The application currently has no login or authorization layer: anyone who can reach the Route can read and post messages. Restricting this would require authenticated identity, for example through an OIDC/OAuth proxy or application login, followed by authorization, secure session handling and CSRF protection. NetworkPolicy and TLS do not provide user authentication.</p>
+<h3>TLS and the web access model</h3>
+<p>The Route uses edge termination and <code>insecureEdgeTerminationPolicy: Redirect</code>. Certificate-verified HTTPS returned 200 without <code>-k</code>, and HTTP returned 302 with an HTTPS destination. TLS ends at the router; router-to-Pod traffic is HTTP unless separately protected.</p>
+<p>The application has no login or authorization layer: anyone who can reach the Route can read and post messages. Restricting this would require authenticated identity, for example through OIDC/OAuth or application login, followed by authorization, secure session handling and CSRF protection. TLS and NetworkPolicy do not provide user authentication.</p>
 </section>
 
 <section class="page">
@@ -118,27 +118,29 @@ HTTPS client → edge Route → wall-web Service:80 → Gunicorn Pods:8080<br>
 
 <h3>Probe design</h3>
 <table>
-<tr><th>Component</th><th>Probe</th><th>What it verifies</th></tr>
+<tr><th>Component</th><th>Probe</th><th>Purpose</th></tr>
 <tr><td>Web</td><td>Startup: <code>/health</code>, 36 × 10 s</td><td>Allows initialization and Gunicorn startup before other probes begin.</td></tr>
 <tr><td>Web</td><td>Liveness: <code>/health</code></td><td>Checks that the web process answers without requiring PostgreSQL.</td></tr>
 <tr><td>Web</td><td>Readiness: <code>/</code></td><td>Executes a real query against <code>messages</code>; failure removes the Pod from Service routing.</td></tr>
-<tr><td>Database</td><td>Startup/readiness/liveness: <code>pg_isready</code></td><td>Allows initialization and checks whether PostgreSQL accepts connections. It does not replace the web tier’s table-level readiness query.</td></tr>
+<tr><td>Database</td><td>Startup/readiness/liveness: <code>pg_isready</code></td><td>Allows initialization and checks whether PostgreSQL accepts connections. It does not replace web’s table-level readiness query.</td></tr>
 </table>
-<p>This separation was important in Incident 1: database failure removed readiness but did not restart otherwise healthy web containers.</p>
+<p>This separation was important in Incident 1: database unavailability removed readiness but did not restart otherwise healthy web containers.</p>
 
 <h3>Resources and observed scaling</h3>
 <table>
 <tr><th>Workload</th><th>Requests</th><th>Limits</th><th>Observation</th></tr>
-<tr><td>Web</td><td>100m CPU, 128Mi memory</td><td>200m CPU, 256Mi memory</td><td>Baseline about 2–3m CPU and 66–73Mi memory per Pod.</td></tr>
-<tr><td>Database</td><td>100m CPU, 256Mi memory</td><td>500m CPU, 512Mi memory</td><td>PostgreSQL logged 128MB shared buffers and max_connections=100.</td></tr>
-<tr><td>Load generator</td><td>50m CPU, 64Mi memory</td><td>500m CPU, 256Mi memory</td><td>Temporary and deleted after the test.</td></tr>
+<tr><td>Web</td><td>100m CPU, 128Mi</td><td>200m CPU, 256Mi</td><td>Baseline about 2–3m CPU and 66–73Mi per Pod.</td></tr>
+<tr><td>Database</td><td>100m CPU, 256Mi</td><td>500m CPU, 512Mi</td><td>PostgreSQL logged 128MB shared buffers and max_connections=100.</td></tr>
+<tr><td>Load generator</td><td>50m CPU, 64Mi</td><td>500m CPU, 256Mi</td><td>Temporary and deleted after testing.</td></tr>
 </table>
-<p>The HPA targets 50% of the web CPU request, with two minimum and three maximum replicas. Load was increased through phases of 2, 4 and 8 clients for 45, 45 and 60 seconds. Each request had a five-second timeout, and no more than eight concurrent calls were used. The generator completed 5,495 successful requests with zero failures. The observed progression was 2 total/2 ready → 3 total/3 ready → 2 total/2 ready. Reported HPA CPU utilization reached 160% of request during loading, and HPA events recorded both rescaling decisions. Scale-down took several minutes, so stabilization time must be included in operational expectations.</p>
-<p>The first demonstrated bottleneck was web CPU under this synthetic <code>GET /</code> load; the test did not prove that PostgreSQL was the bottleneck. At three web Pods, two workers and two threads permit up to twelve potential concurrent application threads, although connections are short-lived rather than permanently pooled. Larger deployments should monitor active connections, query latency and PostgreSQL’s connection limit. A connection pooler and load testing against the database would be appropriate before increasing scale substantially.</p>
+<p>The memory request provided headroom above observed web usage, while the CPU request gave HPA a measurable basis for scaling. These values are laboratory starting points, not production benchmarks. The HPA targets 50% of the web CPU request, with two minimum and three maximum replicas.</p>
+<p>Load was increased through phases of 2, 4 and 8 clients for 45, 45 and 60 seconds. Each request had a five-second timeout, no more than eight concurrent calls were used, and total load lasted 150 seconds. The generator completed 5,495 successful requests with zero failures. The observed progression was 2 total/2 ready → 3 total/3 ready → 2 total/2 ready. HPA CPU utilization reached 160% of request, and HPA events recorded both rescaling decisions. Scale-down took several minutes.</p>
+<p>The synthetic load caused web CPU utilization to increase and triggered HPA scaling from two to three replicas; the count returned to two after the load stopped. Web CPU was therefore the immediate scaling signal, but the test did not establish the ultimate system bottleneck because database CPU, query latency and connection counts were not measured.</p>
+<p>At three web Pods, two workers and two threads permit up to twelve concurrent application threads. This is not a measurement of simultaneous open database connections. Larger deployments should measure active connections, query latency and PostgreSQL’s connection limit before increasing scale. A connection pooler may then be appropriate.</p>
 
 <h3>Persistence</h3>
-<p>The 1 GiB ReadWriteOnce PVC is mounted at <code>/var/lib/postgresql/data</code>, with <code>PGDATA</code> in its <code>pgdata</code> subdirectory. One database replica and <code>Recreate</code> avoid overlapping old and new database writers during replacement. This is a single-writer laboratory design, not a PostgreSQL high-availability cluster.</p>
-<p>During V6, the database Pod UID changed while the PVC UID remained <code>b155da75-e13d-4daf-ab4d-bdb3d8aae8d9</code>. All three test messages remained in SQL and through the Route, and new web Pods read the same data. During V10, all nine pre-recreation rows were identical afterward, with matching SHA-256 hashes. A PVC protects against Pod replacement, not volume loss or accidental deletion; tested <code>pg_dump</code> backup and restoration are still required for disaster recovery.</p>
+<p>The 1 GiB ReadWriteOnce PVC is mounted at <code>/var/lib/postgresql/data</code>, with <code>PGDATA</code> in its <code>pgdata</code> subdirectory. RWO permits attachment to one node at a time; it does not provide database high availability. One replica and <code>Recreate</code> reduce the risk of overlapping old and new database writers during replacement.</p>
+<p>During V6, the database Pod UID changed while the PVC UID remained unchanged. All three test messages remained available, and new web Pods read the same data. During V10, all nine pre-recreation rows were identical afterward, with matching SHA-256 hashes. A PVC protects against Pod replacement, not volume loss; a tested <code>pg_dump</code> backup/restore procedure is still required for disaster recovery.</p>
 </section>
 
 <section class="page">
@@ -146,9 +148,73 @@ HTTPS client → edge Route → wall-web Service:80 → Gunicorn Pods:8080<br>
 
 <h3>Two application releases</h3>
 <table>
-<tr><th>Release</th><th>Local build ID</th><th>Observed running reference</th></tr>
-<tr><td>v1</td><td><code>d44ee6e1e083</code></td><td>Manifest digest <code>sha256:8b1ba15f...</code> in the isolated startup test</td></tr>
+<tr><th>Release</th><th>Local build ID</th><th>Observed reference</th></tr>
+<tr><td>v1</td><td><code>d44ee6e1e083</code></td><td>Digest <code>sha256:8b1ba15f...</code> in the isolated startup test</td></tr>
 <tr><td>v2</td><td><code>a11f44fcc3b0</code></td><td><code>quay.io/ikbal_ismail95/the-wall@sha256:98acc187...</code></td></tr>
 </table>
-<p>Local image IDs and registry manifest digests are different identifiers. The source diff contains only the title and H1 version markers. Controlled rollouts displayed <code>THE WALL_</code> for v1 and <code>THE WALL_ v2</code> for v2 while retaining existing messages.</p>
-<p>An intentionally nonexistent tag, <code>invalid-20261222T195207Z</code>, caused rollout status to time out with exit code 1 and a new Pod to enter <code>ImagePullBackOff</code>. Because the strategy used <code>maxUnavailable: 0</code>, the previous v2 Pods remained Ready. Rolling back to saved revision 5 restored the v2 image. Previous 
+<p>Local image IDs and registry digests are different identifiers. The source diff contains only the title and H1 version markers. Controlled rollouts displayed <code>THE WALL_</code> for v1 and <code>THE WALL_ v2</code> for v2 while retaining existing messages.</p>
+<p>An intentionally nonexistent tag caused rollout status to time out with exit code 1 and a new Pod to enter <code>ImagePullBackOff</code>. Because the strategy used <code>maxUnavailable: 0</code>, previous v2 Pods remained Ready. Rolling back to saved revision 5 restored v2. Previous messages remained readable and <code>after-rollback-20261222T200045Z</code> was written successfully with HTTP 200. The final manifest describes v2.</p>
+
+<h3>Controlled password rotation</h3>
+<p>The rotation coordinated four actions: change the real role password with <code>ALTER ROLE</code>, update the Secret, restart web so new processes receive it, and verify authentication and application behaviour. Restarting the database Pod alone would not rotate an existing role’s password, and changing only the Secret would not change PostgreSQL.</p>
+<p>The first loopback test was invalid because <code>pg_hba.conf</code> contained <code>trust</code> rules for 127.0.0.1 and ::1 before the SCRAM rule. The corrected test created new connections from a web Pod through <code>wall-db</code> Service DNS to PostgreSQL. The old password failed specifically with <code>password authentication failed</code>; the new password returned <code>connected_as=walluser</code>. Previous messages remained readable and a new application write returned HTTP 200 with SQL count 1. A web rollout restart and a short interruption of database-backed service were planned. Continuous availability was not measured, so no numerical downtime is claimed.</p>
+<p>If rotation fails, the documented recovery is to restore the previous role password through an administrative connection, restore the Secret and restart web. The PVC must not be deleted during recovery.</p>
+
+<h3>Recreation with existing state</h3>
+<p>V10 removed the HPA, stopped web writers, stopped the database and deleted the listed Deployments, Services, Route and NetworkPolicy. The Secret and PVC were deliberately preserved. Database resources were recreated first, followed by web resources and HPA. The Secret and PVC UIDs were unchanged, the database Pod UID changed, and all nine existing rows had identical before/after hashes. Working v2 returned, and <code>recreated-20261222T202042Z</code> was verified through HTTP, HTML readback and SQL.</p>
+</section>
+
+<section class="page">
+<h2>5. Incident analysis and evidence quality</h2>
+
+<h3>Incident 1 — wrong database Service selector</h3>
+<p>At 20:05–20:06 UTC the selector was changed to <code>app=wall-db-incident1</code>. The database Service then had no endpoints and existing web Pods became <code>0/1 Running</code>. Direct port-forward tests against both Pods showed <code>/health</code> returning 200 and <code>/</code> returning 503. Their <code>restartCount</code> remained zero.</p>
+<p>Alternative hypotheses were database process failure, NetworkPolicy failure and Service/endpoint failure. Endpoint inspection, Pod status and direct Pod tests were used as diagnostic aids. The changed selector and missing endpoints supported the third hypothesis. Restoring only <code>app=wall-db</code> brought back endpoints, previous data and successful writes.</p>
+<p>Readiness had removed the Pods from routing, while liveness had not restarted their containers. Preventive improvements are selector/label validation before deployment, endpoint alerts and a mandatory post-change read/write check.</p>
+
+<h3>Incident 2 — nonexistent DB_NAME</h3>
+<p>The ConfigMap was changed to <code>walldb_incident2_missing</code>. The old process still reported <code>DB_NAME=walldb</code> and could query that database, proving that its environment did not change automatically. After restart, new logs repeatedly reported that the requested database did not exist, followed after 30 attempts by <code>RuntimeError: Database could not be initialized</code>.</p>
+<p>Network or Service failure was unlikely because the selector and database endpoint remained healthy. A password error was inconsistent with the explicit “database does not exist” message. The ConfigMap value and new-Pod logs were the decisive evidence. Restoring <code>DB_NAME=walldb</code> and restarting web recovered reading and writing.</p>
+<p>The Route remained HTTP 200 during part of the faulty rollout because older Pods stayed available; Route success alone therefore could not prove that the new revision was healthy. Configuration validation and inspection of new-Pod logs are preventive improvements.</p>
+
+<h3>Evidence quality</h3>
+<p>Some initial test harnesses mishandled transient HTTP 502 responses or included an old completed Pod in a verification loop. These errors are recorded rather than hidden. Affected checks were repeated independently and the final state was verified read-only. Incident 2 was accidentally run twice; its evidence file identifies the successful second run and the later independent write. The corrected Service-DNS password test, rather than the invalid loopback result, is the authoritative authentication evidence.</p>
+
+<div class="note pending">
+<h3>Jonas’s unexpected-incident pass — pending</h3>
+<p>No teacher-introduced fault has yet been analysed. After the booked camera exercise, this section must be updated with the actual time, symptoms, alternative hypotheses, commands, diagnostic aids or assistance used, decisive evidence, repair, verification and preventive improvement. No result is invented here.</p>
+</div>
+</section>
+
+<section class="page">
+<h2>6. Method for operation across multiple projects</h2>
+<table>
+<tr><th>Area</th><th>Tested here</th><th>Proposed multi-project method</th></tr>
+<tr><td>Images</td><td>Podman builds, pinned dependencies and Quay tags/digests.</td><td>CI builds immutable version-plus-commit tags, scans images, publishes digests and promotes the same artifact through staging and production.</td></tr>
+<tr><td>Dependencies</td><td>Flask, psycopg and Gunicorn versions pinned in <code>requirements.txt</code>.</td><td>Review and test dependency updates centrally before promoting them to projects.</td></tr>
+<tr><td>Configuration</td><td>ConfigMap, Secret and explicit web restart.</td><td>Kustomize or Helm overlays per project, separate credentials, external secret management and validation before rollout. Never store real Secrets in Git.</td></tr>
+<tr><td>Verification</td><td>Manual V1–V10 checks and saved evidence.</td><td>Automated HTTPS, SQL, NetworkPolicy, probe and persistence smoke tests; fail promotion when new Pods or data checks fail.</td></tr>
+<tr><td>Rollback</td><td>Deployment revision rollback with preserved data.</td><td>Health-gated rollback, retained known-good revisions and database schema compatibility rules.</td></tr>
+<tr><td>Passwords</td><td>Coordinated role, Secret and process rotation.</td><td>Approved rotation runbook, administrative recovery path, audit logging and regular rotation exercises.</td></tr>
+<tr><td>Backup</td><td>Not tested.</td><td>Scheduled <code>pg_dump</code> copies stored separately from the PVC, with access control, retention and regular isolated restore tests.</td></tr>
+</table>
+<p>Each project should normally receive its own database and credentials to limit blast radius and avoid capacity conflicts. Platform operators should own cluster policy, registry, monitoring and backup infrastructure; application owners should own images, configuration and runbooks; project administrators should receive only the rights required for their duties. Central logs, metrics and alerts should cover endpoints, restarts, HPA events, database connections and backup failures.</p>
+
+<h3>Conclusion</h3>
+<p>The observations support a reproducible laboratory architecture with non-root workloads, explicit configuration, restricted database ingress, verified HTTPS, database-backed readiness, persistent storage, CPU-based scaling, controlled releases and tested recovery procedures. The main limitations are the unauthenticated public message interface, the absence of tested backup/restore and the pending teacher incident. At the last recorded check, the application was working v2 with two Ready web Pods, one Ready database Pod, the original Bound PVC and no temporary test workload.</p>
+
+<h3>Primary evidence</h3>
+<p class="small">
+<code>v1-empty-db-init.txt</code>; <code>v1-v4-baseline.txt</code>;
+<code>v2-traffic.txt</code>; <code>v3-network.txt</code>;
+<code>v5-password-rotation.txt</code>; <code>v6-persistence.txt</code>;
+<code>v7-loadtest.txt</code>; <code>v8-release-rollback.txt</code>;
+<code>v1-v2-source.diff</code>; <code>v9-incident1-service-selector.txt</code>;
+<code>v9-incident2-db-name.txt</code>; <code>v10-recreation.txt</code>;
+<code>final-state.txt</code>. All paths are relative to
+<code>inlamning/tester/bevis/</code>.
+</p>
+</section>
+
+</body>
+</html>
