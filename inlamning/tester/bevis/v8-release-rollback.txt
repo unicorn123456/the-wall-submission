@@ -1,0 +1,81 @@
+UTC start: Tue Dec 22 07:39:48 PM UTC 2026
+Run ID: 20261222-193947
+Route: https://wall-web-student-ikbal-ismail-lerniastudent-se.apps.okd.cloud2.se
+Initial image: quay.io/ikbal_ismail95/the-wall:v2
+deployment.apps/wall-web 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+3         <none>
+
+=== Controlled rollout to v1 ===
+deployment.apps/wall-web image updated
+Waiting for deployment "wall-web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wall-web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wall-web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wall-web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wall-web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wall-web" rollout to finish: 1 old replicas are pending termination...
+deployment "wall-web" successfully rolled out
+=== V8 recovery: Tue Dec 22 07:45:49 PM UTC 2026 ===
+The original script saved a transient HTTP 502 because fetch() lacked curl --fail. This was a test-script error.
+Fresh v1 verification:
+    <h1>THE WALL_</h1>
+            <p>after-rotation-20261222T191933Z</p>
+            <p>persist-20261222T191933Z-3</p>
+            <p>persist-20261222T191933Z-2</p>
+            <p>persist-20261222T191933Z-1</p>
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                               SELECTOR
+wall-web   2/2     2            2           74m   web          quay.io/ikbal_ismail95/the-wall:v1   app=wall-web
+=== Continued controlled rollout to v2: Tue Dec 22 07:46:37 PM UTC 2026 ===
+    <h1>THE WALL_ v2</h1>
+            <p>after-rotation-20261222T191933Z</p>
+            <p>persist-20261222T191933Z-3</p>
+            <p>persist-20261222T191933Z-2</p>
+            <p>persist-20261222T191933Z-1</p>
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-67c5f4fd69-kt8vf   1/1     Running   0          42s   10.129.2.148   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-67c5f4fd69-nb5z4   1/1     Running   0          31s   10.128.1.52    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+=== Invalid-image test: Tue Dec 22 07:55:04 PM UTC 2026 ===
+Saved working v2 revision: 5
+Invalid image: quay.io/ikbal_ismail95/the-wall:invalid-20261222T195207Z
+Podman pre-check unavailable; OKD pull result below is authoritative.
+Waiting for deployment "wall-web" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+NAME                        READY   STATUS             RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-56d78b5d94-xxgwv   0/1     ImagePullBackOff   0          96s   10.129.2.149   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-67c5f4fd69-kt8vf   1/1     Running            0          10m   10.129.2.148   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-67c5f4fd69-nb5z4   1/1     Running            0          10m   10.128.1.52    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+      Reason:       ImagePullBackOff
+=== Invalid-image details preserved ===
+  web:
+    Container ID:   
+    Image:          quay.io/ikbal_ismail95/the-wall:invalid-20261222T195207Z
+    Image ID:       
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+=== Final rollback verification: Tue Dec 22 08:01:25 PM UTC 2026 ===
+message=after-rollback-20261222T200045Z final_http=200 verification=PASS
+    <h1>THE WALL_ v2</h1>
+            <p>after-rotation-20261222T191933Z</p>
+            <p>persist-20261222T191933Z-3</p>
+            <p>persist-20261222T191933Z-2</p>
+            <p>persist-20261222T191933Z-1</p>
+            <p>after-rollback-20261222T200045Z</p>
+image=quay.io/ikbal_ismail95/the-wall:v2
+wall-web-67c5f4fd69-kt8vf ready=true imageID=quay.io/ikbal_ismail95/the-wall@sha256:98acc18729b1813445dc19db5de2ee6a493351d1e717204f061977b2b72e55c2
+wall-web-67c5f4fd69-nb5z4 ready=true imageID=quay.io/ikbal_ismail95/the-wall@sha256:98acc18729b1813445dc19db5de2ee6a493351d1e717204f061977b2b72e55c2
+deployment.apps/wall-web 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+4         <none>
+6         <none>
+7         <none>
+
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+wall-web   Deployment/wall-web   cpu: 3%/50%   2         3         2          77m

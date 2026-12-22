@@ -1,0 +1,40 @@
+Tue Dec 22 06:42:44 PM UTC 2026
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"the-wall"},"name":"wall-allow-db-from-web","namespace":"student-ikbal-ismail-lerniastudent-se"},"spec":{"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"wall-web"}}}],"ports":[{"port":5432,"protocol":"TCP"}]}],"podSelector":{"matchLabels":{"app":"wall-db"}},"policyTypes":["Ingress"]}}
+  creationTimestamp: "2026-12-22T18:36:08Z"
+  generation: 1
+  labels:
+    app.kubernetes.io/part-of: the-wall
+  name: wall-allow-db-from-web
+  namespace: student-ikbal-ismail-lerniastudent-se
+  resourceVersion: "39147728"
+  uid: 91990c41-b86c-45e4-9692-3bd049a93f2d
+spec:
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: wall-web
+    ports:
+    - port: 5432
+      protocol: TCP
+  podSelector:
+    matchLabels:
+      app: wall-db
+  policyTypes:
+  - Ingress
+messages= 1
+200 {"pod":"wall-web-8677bd8f6c-4m99k","status":"ok"}
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.11/socket.py", line 863, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.11/socket.py", line 848, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
+command terminated with exit code 1

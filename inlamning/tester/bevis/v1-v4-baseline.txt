@@ -1,0 +1,51 @@
+UTC: Tue Dec 22 06:59:22 PM UTC 2026
+Repository commit: 4d941b039ca9059f888e69bb09049eda9d730dae
+Upstream commit: caa199b60b0218675bc2156f0dff00131d464512
+--- requirements.txt ---
+Flask==3.0.0
+psycopg==3.1.18
+gunicorn==21.2.0
+--- local images ---
+REPOSITORY                       TAG         IMAGE ID      CREATED         SIZE
+quay.io/ikbal_ismail95/the-wall  v1          d44ee6e1e083  33 minutes ago  156 MB
+quay.io/ikbal_ismail95/the-wall  v2          a11f44fcc3b0  45 minutes ago  156 MB
+quay.io/ikbalismail95/the-wall   v2          a11f44fcc3b0  45 minutes ago  156 MB
+--- running web image IDs ---
+wall-web-8677bd8f6c-4m99k quay.io/ikbal_ismail95/the-wall@sha256:98acc18729b1813445dc19db5de2ee6a493351d1e717204f061977b2b72e55c2
+wall-web-8677bd8f6c-sx487 quay.io/ikbal_ismail95/the-wall@sha256:98acc18729b1813445dc19db5de2ee6a493351d1e717204f061977b2b72e55c2
+--- running database image IDs ---
+wall-db-7f6c4999d6-rd5z7 quay.io/kurs/postgresql@sha256:5e1750934d4de30c9718f358e4913e98fa2024c3a86de88e972ba5d5b640d82f
+--- versions inside running web container ---
+3.11.18 (main, Dec 19 2026, 03:07:29) [GCC 12.2.0]
+architecture: x86_64
+Flask 3.0.0
+psycopg 3.1.18
+gunicorn 21.2.0
+--- runtime UIDs ---
+uid=1001330000(1001330000) gid=0(root) groups=0(root),1001330000
+uid=1001330000(1001330000) gid=0(root) groups=0(root),1001330000
+--- web securityContext ---
+{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}
+{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}}
+--- database securityContext ---
+{"runAsNonRoot":true,"seccompProfile":{"type":"RuntimeDefault"}}
+{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]}}
+--- Secret metadata only ---
+Name:         wall-db-secret
+Namespace:    student-ikbal-ismail-lerniastudent-se
+Labels:       app.kubernetes.io/part-of=the-wall
+Annotations:  <none>
+
+Type:  Opaque
+
+Data
+====
+DB_PASSWORD:  48 bytes
+DB_USER:      8 bytes
+=== Final read-only supplement: Tue Dec 22 08:42:44 PM UTC 2026 ===
+wall-web-8677bd8f6c-8gqbk image=quay.io/ikbal_ismail95/the-wall:v2 imageID=quay.io/ikbal_ismail95/the-wall@sha256:98acc18729b1813445dc19db5de2ee6a493351d1e717204f061977b2b72e55c2
+wall-web-8677bd8f6c-jzvbm image=quay.io/ikbal_ismail95/the-wall:v2 imageID=quay.io/ikbal_ismail95/the-wall@sha256:98acc18729b1813445dc19db5de2ee6a493351d1e717204f061977b2b72e55c2
+Web environment references; no Secret values:
+[{"name":"DB_HOST","valueFrom":{"configMapKeyRef":{"key":"DB_HOST","name":"wall-config"}}},{"name":"DB_PORT","valueFrom":{"configMapKeyRef":{"key":"DB_PORT","name":"wall-config"}}},{"name":"DB_NAME","valueFrom":{"configMapKeyRef":{"key":"DB_NAME","name":"wall-config"}}},{"name":"DB_USER","valueFrom":{"secretKeyRef":{"key":"DB_USER","name":"wall-db-secret"}}},{"name":"DB_PASSWORD","valueFrom":{"secretKeyRef":{"key":"DB_PASSWORD","name":"wall-db-secret"}}}]
+Database environment references; no Secret values:
+[{"name":"POSTGRES_USER","valueFrom":{"secretKeyRef":{"key":"DB_USER","name":"wall-db-secret"}}},{"name":"POSTGRES_PASSWORD","valueFrom":{"secretKeyRef":{"key":"DB_PASSWORD","name":"wall-db-secret"}}},{"name":"POSTGRES_DB","valueFrom":{"configMapKeyRef":{"key":"DB_NAME","name":"wall-config"}}},{"name":"PGDATA","value":"/var/lib/postgresql/data/pgdata"}]

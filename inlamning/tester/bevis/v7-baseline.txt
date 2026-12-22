@@ -1,0 +1,27 @@
+Tue Dec 22 06:51:12 PM UTC 2026
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+wall-web   Deployment/wall-web   cpu: 2%/50%   2         3         2          7m2s
+Name:                                                  wall-web
+Namespace:                                             student-ikbal-ismail-lerniastudent-se
+Labels:                                                app.kubernetes.io/part-of=the-wall
+Annotations:                                           <none>
+CreationTimestamp:                                     Tue, 22 Dec 2026 18:44:10 +0000
+Reference:                                             Deployment/wall-web
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  2% (2m) / 50%
+Min replicas:                                          2
+Max replicas:                                          3
+Deployment pods:                                       2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count
+Events:           <none>
+NAME                        CPU(cores)   MEMORY(bytes)   
+wall-web-8677bd8f6c-4m99k   2m           68Mi            
+wall-web-8677bd8f6c-sx487   3m           66Mi            
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-8677bd8f6c-4m99k   1/1     Running   0          20m   10.129.2.141   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-8677bd8f6c-sx487   1/1     Running   0          20m   10.128.1.48    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>

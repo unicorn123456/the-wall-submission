@@ -1,0 +1,90 @@
+=== Incident 1 baseline: Tue Dec 22 08:05:53 PM UTC 2026 ===
+Run ID: 20261222T200552Z
+Planned fault: wall-db Service selector selects no database Pods.
+Hypotheses to distinguish: DB Pod failure, NetworkPolicy failure, or Service selector/endpoints failure.
+Original selector:
+{"app":"wall-db"}
+Original DB endpoints:
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS           AGE
+wall-db   10.129.2.145:5432   120m
+Original web Pods:
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-67c5f4fd69-kt8vf   1/1     Running   0          19m   10.129.2.148   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-67c5f4fd69-nb5z4   1/1     Running   0          19m   10.128.1.52    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+Original restart counts:
+wall-web-67c5f4fd69-kt8vf restarts=0
+wall-web-67c5f4fd69-nb5z4 restarts=0
+=== Introduce fault: Tue Dec 22 08:05:54 PM UTC 2026 ===
+service/wall-db patched
+=== Fault observations: Tue Dec 22 08:06:10 PM UTC 2026 ===
+all_original_web_pods_not_ready=1
+Fault selector:
+{"app":"wall-db-incident1"}
+DB endpoints during fault:
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS   AGE
+wall-db   <none>      120m
+Web endpoints during fault:
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME       ENDPOINTS   AGE
+wall-web               95m
+Web Pods during fault:
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-67c5f4fd69-kt8vf   0/1     Running   0          20m   10.129.2.148   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-67c5f4fd69-nb5z4   0/1     Running   0          20m   10.128.1.52    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+Restart counts during fault:
+wall-web-67c5f4fd69-kt8vf restarts=0
+wall-web-67c5f4fd69-nb5z4 restarts=0
+--- Direct port-forward test: pod=wall-web-67c5f4fd69-kt8vf port=18081 ---
+health_exit=0 health_http=200
+{"pod":"wall-web-67c5f4fd69-kt8vf","status":"ok"}
+
+root_exit=0 root_http=503
+Database unavailable. Check application logs.
+Forwarding from 127.0.0.1:18081 -> 8080
+Forwarding from [::1]:18081 -> 8080
+Handling connection for 18081
+Handling connection for 18081
+--- Direct port-forward test: pod=wall-web-67c5f4fd69-nb5z4 port=18082 ---
+health_exit=0 health_http=200
+{"pod":"wall-web-67c5f4fd69-nb5z4","status":"ok"}
+
+root_exit=0 root_http=503
+Database unavailable. Check application logs.
+Forwarding from 127.0.0.1:18082 -> 8080
+Forwarding from [::1]:18082 -> 8080
+Handling connection for 18082
+Handling connection for 18082
+=== Restart-count comparison after observation ===
+Before:
+wall-web-67c5f4fd69-kt8vf restarts=0
+wall-web-67c5f4fd69-nb5z4 restarts=0
+After:
+wall-web-67c5f4fd69-kt8vf restarts=0
+wall-web-67c5f4fd69-nb5z4 restarts=0
+Diff; empty means restartCount did not change:
+=== Repair selector: Tue Dec 22 08:06:36 PM UTC 2026 ===
+service/wall-db patched
+=== Repaired state: Tue Dec 22 08:06:39 PM UTC 2026 ===
+route_recovered=1 previous_data_found=1
+post_message=incident1-recovered-20261222T200552Z final_http=200 write_verified=1
+Repaired selector:
+{"app":"wall-db"}
+DB endpoints after repair:
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS           AGE
+wall-db   10.129.2.145:5432   121m
+Web Pods after repair:
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-67c5f4fd69-kt8vf   0/1     Running   0          20m   10.129.2.148   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-67c5f4fd69-nb5z4   1/1     Running   0          20m   10.128.1.52    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+Restart counts after repair:
+wall-web-67c5f4fd69-kt8vf restarts=0
+wall-web-67c5f4fd69-nb5z4 restarts=0
+Recovered page markers:
+    <h1>THE WALL_ v2</h1>
+            <p>persist-20261222T191933Z-3</p>
+            <p>persist-20261222T191933Z-2</p>
+            <p>persist-20261222T191933Z-1</p>
+            <p>incident1-recovered-20261222T200552Z</p>

@@ -1,0 +1,41 @@
+Tue Dec 22 08:24:36 PM UTC 2026
+NAME                        READY   STATUS    RESTARTS   AGE     IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-db-7f6c4999d6-4pd5r    1/1     Running   0          3m42s   10.129.2.154   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-8677bd8f6c-8gqbk   1/1     Running   0          3m29s   10.128.1.55    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+wall-web-8677bd8f6c-jzvbm   1/1     Running   0          3m29s   10.129.2.155   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+wall-web   Deployment/wall-web   cpu: 3%/50%   2         3         2          3m29s
+Name:                                                  wall-web
+Namespace:                                             student-ikbal-ismail-lerniastudent-se
+Labels:                                                app.kubernetes.io/part-of=the-wall
+Annotations:                                           <none>
+CreationTimestamp:                                     Tue, 22 Dec 2026 20:21:07 +0000
+Reference:                                             Deployment/wall-web
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  3% (3m) / 50%
+Min replicas:                                          2
+Max replicas:                                          3
+Deployment pods:                                       2 current / 2 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetResourceMetric       2m59s (x2 over 3m14s)  horizontal-pod-autoscaler  failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+  Warning  FailedComputeMetricsReplicas  2m59s (x2 over 3m14s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: did not receive metrics for targeted pods (pods might be unready)
+NAME       HOST/PORT                                                           PATH   SERVICES   PORT    TERMINATION     WILDCARD
+wall-web   wall-web-student-ikbal-ismail-lerniastudent-se.apps.okd.cloud2.se          wall-web   <all>   edge/Redirect   None
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+wall-db-data   Bound    pvc-b155da75-e13d-4daf-ab4d-bdb3d8aae8d9   1Gi        RWO            gp3-csi        <unset>                 144m
+image=quay.io/ikbal_ismail95/the-wall:v2
+{"DB_HOST":"wall-db","DB_NAME":"walldb","DB_PORT":"5432"}
+selector={"app":"wall-db"}
+    <h1>THE WALL_ v2</h1>
+            <p>recreated-20261222T202042Z</p>
+            <p>persist-20261222T191933Z-3</p>
+            <p>persist-20261222T191933Z-2</p>
+            <p>persist-20261222T191933Z-1</p>

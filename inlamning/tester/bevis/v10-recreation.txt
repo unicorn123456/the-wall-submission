@@ -1,0 +1,72 @@
+UTC start: Tue Dec 22 08:20:44 PM UTC 2026
+Run ID: 20261222T202042Z
+Delete/recreate: HPA, wall-web/wall-db Deployments and Services, Route and NetworkPolicy.
+Reapply from delivery: ConfigMap and all deleted/recreated resources.
+Deliberately preserve: wall-db-secret and wall-db-data PVC.
+PVC UID before: b155da75-e13d-4daf-ab4d-bdb3d8aae8d9
+Secret UID before: de7edb6b-1859-4d60-9b0c-fe08b481f87d
+DB Pod before: wall-db-7f6c4999d6-xdkhd
+DB Pod UID before: 66cf3517-6b2f-4612-a72d-11441548013f
+Existing SQL rows saved: 9
+Controlled shutdown: remove HPA, stop writers by scaling web to zero and waiting, then scale DB to zero and wait.
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+wall-db-data   Bound    pvc-b155da75-e13d-4daf-ab4d-bdb3d8aae8d9   1Gi        RWO            gp3-csi        <unset>                 140m
+NAME             TYPE     DATA   AGE
+wall-db-secret   Opaque   2      143m
+horizontalpodautoscaler.autoscaling "wall-web" deleted from student-ikbal-ismail-lerniastudent-se namespace
+deployment.apps/wall-web scaled
+deployment.apps/wall-db scaled
+=== Controlled shutdown completed: Tue Dec 22 08:20:52 PM UTC 2026 ===
+No resources found in student-ikbal-ismail-lerniastudent-se namespace.
+deployment.apps "wall-web" deleted from student-ikbal-ismail-lerniastudent-se namespace
+deployment.apps "wall-db" deleted from student-ikbal-ismail-lerniastudent-se namespace
+service "wall-web" deleted from student-ikbal-ismail-lerniastudent-se namespace
+service "wall-db" deleted from student-ikbal-ismail-lerniastudent-se namespace
+route.route.openshift.io "wall-web" deleted from student-ikbal-ismail-lerniastudent-se namespace
+networkpolicy.networking.k8s.io "wall-allow-db-from-web" deleted from student-ikbal-ismail-lerniastudent-se namespace
+configmap/wall-config unchanged
+deployment.apps/wall-db created
+service/wall-db created
+Waiting for deployment "wall-db" rollout to finish: 0 of 1 updated replicas are available...
+deployment "wall-db" successfully rolled out
+deployment.apps/wall-web created
+service/wall-web created
+route.route.openshift.io/wall-web created
+networkpolicy.networking.k8s.io/wall-allow-db-from-web created
+horizontalpodautoscaler.autoscaling/wall-web created
+Waiting for deployment "wall-web" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "wall-web" rollout to finish: 1 of 2 updated replicas are available...
+deployment "wall-web" successfully rolled out
+=== Recreated state: Tue Dec 22 08:21:19 PM UTC 2026 ===
+DB Pod after: wall-db-7f6c4999d6-4pd5r
+DB Pod UID after: 2afcca05-45b3-4847-bd1f-695c63f3450b
+PVC UID after: b155da75-e13d-4daf-ab4d-bdb3d8aae8d9
+Secret UID after: de7edb6b-1859-4d60-9b0c-fe08b481f87d
+PVC UID unchanged: yes
+Secret UID unchanged: yes
+All pre-recreation SQL rows identical: 1
+29f12f179ec29e6b771658af1382deb264a66923e3a0b9bcda421ca8de770dfe  /tmp/wall-v10-before.txt
+29f12f179ec29e6b771658af1382deb264a66923e3a0b9bcda421ca8de770dfe  /tmp/wall-v10-after.txt
+=== Final V10 write verification ===
+message=recreated-20261222T202042Z curl_exit=0 final_http=200
+SQL count for new message: 1
+Route readback of new message: 1
+            <p>recreated-20261222T202042Z</p>
+    <h1>THE WALL_ v2</h1>
+            <p>persist-20261222T191933Z-3</p>
+            <p>persist-20261222T191933Z-2</p>
+            <p>persist-20261222T191933Z-1</p>
+V10 RESULT: PASS
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-db-7f6c4999d6-4pd5r    1/1     Running   0          25s   10.129.2.154   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-8677bd8f6c-8gqbk   1/1     Running   0          12s   10.128.1.55    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+wall-web-8677bd8f6c-jzvbm   1/1     Running   0          12s   10.129.2.155   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+wall-db-data   Bound    pvc-b155da75-e13d-4daf-ab4d-bdb3d8aae8d9   1Gi        RWO            gp3-csi        <unset>                 141m
+NAME             TYPE     DATA   AGE
+wall-db-secret   Opaque   2      144m
+NAME       REFERENCE             TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+wall-web   Deployment/wall-web   cpu: <unknown>/50%   2         3         0          13s
+NAME       HOST/PORT                                                           PATH   SERVICES   PORT    TERMINATION     WILDCARD
+wall-web   wall-web-student-ikbal-ismail-lerniastudent-se.apps.okd.cloud2.se          wall-web   <all>   edge/Redirect   None
+UTC finish: Tue Dec 22 08:21:20 PM UTC 2026

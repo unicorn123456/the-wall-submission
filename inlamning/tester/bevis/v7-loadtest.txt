@@ -1,0 +1,351 @@
+START: Tue Dec 22 06:59:24 PM UTC 2026
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+wall-web   Deployment/wall-web   cpu: 2%/50%   2         3         2          15m
+NAME                        CPU(cores)   MEMORY(bytes)   
+wall-web-8677bd8f6c-4m99k   3m           68Mi            
+wall-web-8677bd8f6c-sx487   3m           66Mi            
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-8677bd8f6c-4m99k   1/1     Running   0          28m   10.129.2.141   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-8677bd8f6c-sx487   1/1     Running   0          28m   10.128.1.48    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+pod/wall-loadgen created
+--- sample=1 UTC=Tue Dec 22 06:59:25 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     2     15m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   3m    68Mi   
+wall-web-8677bd8f6c-sx487   3m    66Mi   
+--- sample=2 UTC=Tue Dec 22 06:59:35 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     2     15m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   60m   70Mi   
+wall-web-8677bd8f6c-sx487   35m   68Mi   
+--- sample=3 UTC=Tue Dec 22 06:59:46 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 47%/50%   2     3     2     15m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   60m   70Mi   
+wall-web-8677bd8f6c-sx487   35m   68Mi   
+--- sample=4 UTC=Tue Dec 22 06:59:56 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 100%/50%   2     3     2     15m
+3 total/2 ready
+wall-web-8677bd8f6c-4m99k   60m    70Mi   
+wall-web-8677bd8f6c-sx487   140m   71Mi   
+--- sample=5 UTC=Tue Dec 22 07:00:07 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 100%/50%   2     3     2     15m
+3 total/2 ready
+wall-web-8677bd8f6c-4m99k   161m   72Mi   
+wall-web-8677bd8f6c-sx487   160m   73Mi   
+--- sample=6 UTC=Tue Dec 22 07:00:17 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 160%/50%   2     3     3     16m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   161m   72Mi   
+wall-web-8677bd8f6c-sx487   160m   73Mi   
+--- sample=7 UTC=Tue Dec 22 07:00:28 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 154%/50%   2     3     3     16m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   158m   74Mi   
+wall-web-8677bd8f6c-sx487   151m   72Mi   
+--- sample=8 UTC=Tue Dec 22 07:00:38 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 154%/50%   2     3     3     16m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   142m   74Mi   
+wall-web-8677bd8f6c-sx487   166m   73Mi   
+--- sample=9 UTC=Tue Dec 22 07:00:49 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 154%/50%   2     3     3     16m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   134m   74Mi   
+wall-web-8677bd8f6c-m55sl   137m   67Mi   
+wall-web-8677bd8f6c-sx487   176m   72Mi   
+--- sample=10 UTC=Tue Dec 22 07:00:59 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 149%/50%   2     3     3     16m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   134m   74Mi   
+wall-web-8677bd8f6c-m55sl   137m   67Mi   
+wall-web-8677bd8f6c-sx487   176m   72Mi   
+--- sample=11 UTC=Tue Dec 22 07:01:10 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 149%/50%   2     3     3     17m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   130m   73Mi   
+wall-web-8677bd8f6c-m55sl   147m   68Mi   
+wall-web-8677bd8f6c-sx487   164m   72Mi   
+--- sample=12 UTC=Tue Dec 22 07:01:20 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 147%/50%   2     3     3     17m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   132m   74Mi   
+wall-web-8677bd8f6c-m55sl   129m   69Mi   
+wall-web-8677bd8f6c-sx487   195m   73Mi   
+--- sample=13 UTC=Tue Dec 22 07:01:31 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 152%/50%   2     3     3     17m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   132m   74Mi   
+wall-web-8677bd8f6c-m55sl   129m   69Mi   
+wall-web-8677bd8f6c-sx487   195m   73Mi   
+--- sample=14 UTC=Tue Dec 22 07:01:42 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 150%/50%   2     3     3     17m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   131m   73Mi   
+wall-web-8677bd8f6c-m55sl   124m   71Mi   
+wall-web-8677bd8f6c-sx487   195m   73Mi   
+--- sample=15 UTC=Tue Dec 22 07:01:52 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 150%/50%   2     3     3     17m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   126m   73Mi   
+wall-web-8677bd8f6c-m55sl   143m   71Mi   
+wall-web-8677bd8f6c-sx487   193m   74Mi   
+--- sample=16 UTC=Tue Dec 22 07:02:03 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 154%/50%   2     3     3     17m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   126m   73Mi   
+wall-web-8677bd8f6c-m55sl   143m   71Mi   
+wall-web-8677bd8f6c-sx487   193m   74Mi   
+--- sample=17 UTC=Tue Dec 22 07:02:13 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 150%/50%   2     3     3     18m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   125m   73Mi   
+wall-web-8677bd8f6c-m55sl   128m   71Mi   
+wall-web-8677bd8f6c-sx487   197m   73Mi   
+--- sample=18 UTC=Tue Dec 22 07:02:24 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 150%/50%   2     3     3     18m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   10m   71Mi   
+wall-web-8677bd8f6c-sx487   16m   73Mi   
+--- sample=19 UTC=Tue Dec 22 07:02:34 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 9%/50%   2     3     3     18m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   2m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=20 UTC=Tue Dec 22 07:02:45 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     18m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   2m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=21 UTC=Tue Dec 22 07:02:55 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     18m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   4m    73Mi   
+--- sample=22 UTC=Tue Dec 22 07:03:06 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     18m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=23 UTC=Tue Dec 22 07:03:16 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     19m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=24 UTC=Tue Dec 22 07:03:27 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     19m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=25 UTC=Tue Dec 22 07:03:37 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     19m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   2m    73Mi   
+--- sample=26 UTC=Tue Dec 22 07:03:48 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     19m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   2m    73Mi   
+--- sample=27 UTC=Tue Dec 22 07:03:58 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     19m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=28 UTC=Tue Dec 22 07:04:09 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     19m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=29 UTC=Tue Dec 22 07:04:19 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     20m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=30 UTC=Tue Dec 22 07:04:30 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     20m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=31 UTC=Tue Dec 22 07:04:40 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     20m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    74Mi   
+wall-web-8677bd8f6c-m55sl   2m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=32 UTC=Tue Dec 22 07:04:51 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     20m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=33 UTC=Tue Dec 22 07:05:01 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     20m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=34 UTC=Tue Dec 22 07:05:12 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     21m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=35 UTC=Tue Dec 22 07:05:22 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     21m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=36 UTC=Tue Dec 22 07:05:33 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     21m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=37 UTC=Tue Dec 22 07:05:43 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     21m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   2m    71Mi   
+wall-web-8677bd8f6c-sx487   2m    73Mi   
+--- sample=38 UTC=Tue Dec 22 07:05:54 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     21m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=39 UTC=Tue Dec 22 07:06:04 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     21m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=40 UTC=Tue Dec 22 07:06:15 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     22m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=41 UTC=Tue Dec 22 07:06:25 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     22m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=42 UTC=Tue Dec 22 07:06:36 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     22m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   2m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=43 UTC=Tue Dec 22 07:06:47 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     22m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   2m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=44 UTC=Tue Dec 22 07:06:57 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     22m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-m55sl   3m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=45 UTC=Tue Dec 22 07:07:08 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     3     22m
+3 total/3 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-m55sl   2m    71Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=46 UTC=Tue Dec 22 07:07:18 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     3     23m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=47 UTC=Tue Dec 22 07:07:29 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     2     23m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=48 UTC=Tue Dec 22 07:07:39 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     2     23m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=49 UTC=Tue Dec 22 07:07:50 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     2     23m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=50 UTC=Tue Dec 22 07:08:00 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     2     23m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=51 UTC=Tue Dec 22 07:08:11 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     2     24m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=52 UTC=Tue Dec 22 07:08:21 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     2     24m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=53 UTC=Tue Dec 22 07:08:32 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 3%/50%   2     3     2     24m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   3m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- sample=54 UTC=Tue Dec 22 07:08:42 PM UTC 2026 ---
+wall-web   Deployment/wall-web   cpu: 2%/50%   2     3     2     24m
+2 total/2 ready
+wall-web-8677bd8f6c-4m99k   2m    73Mi   
+wall-web-8677bd8f6c-sx487   3m    73Mi   
+--- load generator logs ---
+{"clients": 2, "planned_seconds": 45, "elapsed_seconds": 45.0, "ok": 1314, "fail": 0}
+{"clients": 4, "planned_seconds": 45, "elapsed_seconds": 45.1, "ok": 1730, "fail": 0}
+{"clients": 8, "planned_seconds": 60, "elapsed_seconds": 60.4, "ok": 2451, "fail": 0}
+--- final state ---
+Tue Dec 22 07:08:53 PM UTC 2026
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+wall-web   Deployment/wall-web   cpu: 2%/50%   2         3         2          24m
+Name:                                                  wall-web
+Namespace:                                             student-ikbal-ismail-lerniastudent-se
+Labels:                                                app.kubernetes.io/part-of=the-wall
+Annotations:                                           <none>
+CreationTimestamp:                                     Tue, 22 Dec 2026 18:44:10 +0000
+Reference:                                             Deployment/wall-web
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  2% (2m) / 50%
+Min replicas:                                          2
+Max replicas:                                          3
+Deployment pods:                                       2 current / 2 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooFewReplicas    the desired replica count is less than the minimum replica count
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  8m58s  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  102s   horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-8677bd8f6c-4m99k   1/1     Running   0          37m   10.129.2.141   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-8677bd8f6c-sx487   1/1     Running   0          37m   10.128.1.48    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+pod "wall-loadgen" deleted from student-ikbal-ismail-lerniastudent-se namespace

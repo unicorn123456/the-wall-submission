@@ -1,0 +1,20 @@
+--- v1/app.py
++++ v2/app.py
+@@ -22,7 +22,7 @@
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1">
+-     <title>The Wall | OKD Lab</title>
++     <title>The Wall v2 | OKD Lab</title>
+     <style>
+         body {
+             background: #0d1117;
+@@ -73,7 +73,7 @@
+     </style>
+ </head>
+ <body>
+-    <h1>THE WALL_</h1>
++    <h1>THE WALL_ v2</h1>
+     <p class="subtitle">A distributed message board powered by OKD</p>
+ 
+     <div class="box">

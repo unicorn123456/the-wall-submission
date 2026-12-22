@@ -1,0 +1,112 @@
+V1 isolated empty-database initialization test
+UTC start: Tue Dec 22 09:14:17 PM UTC 2026
+Run ID: 20261222T211416Z
+Purpose: archive V1 startup evidence using a new empty PVC without altering the running application or wall-db-data.
+Temporary resources: wall-v1-init-data, wall-v1-init-db and wall-v1-init-web.
+The existing Secret is referenced read-only; no Secret values are printed.
+Expected: initdb in DB logs, Database initialized in web logs, an empty messages table, and working v1 HTTP read/write.
+persistentvolumeclaim/wall-v1-init-data created
+service/wall-v1-init-db created
+pod/wall-v1-init-db created
+pod/wall-v1-init-web created
+=== Temporary PVC and Pods ===
+NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+wall-v1-init-data   Bound    pvc-9dc7bf0e-d189-493d-855b-50ebd1a835d0   1Gi        RWO            gp3-csi        <unset>                 17s
+NAME              READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-v1-init-db   1/1     Running   0          16s   10.129.2.156   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+NAME               READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-v1-init-web   1/1     Running   0          6s    10.129.2.157   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+=== Database initialization log ===
+chmod: /var/run/postgresql: Operation not permitted
+The files belonging to this database system will be owned by user "1001330000".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data/pgdata ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... sh: locale: not found
+2026-12-22 21:14:25.136 UTC [17] WARNING:  no usable system locales were found
+ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data/pgdata -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-12-22 21:14:25.865 UTC [23] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-22 21:14:25.865 UTC [23] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-22 21:14:25.875 UTC [26] LOG:  database system was shut down at 2026-12-22 21:14:25 UTC
+2026-12-22 21:14:25.881 UTC [23] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-22 21:14:26.001 UTC [23] LOG:  received fast shutdown request
+2026-12-22 21:14:26.005 UTC [23] LOG:  aborting any active transactions
+2026-12-22 21:14:26.007 UTC [23] LOG:  background worker "logical replication launcher" (PID 29) exited with exit code 1
+2026-12-22 21:14:26.021 UTC [24] LOG:  shutting down
+2026-12-22 21:14:26.023 UTC [24] LOG:  checkpoint starting: shutdown immediate
+2026-12-22 21:14:26.057 UTC [24] LOG:  checkpoint complete: wrote 926 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.019 s, sync=0.007 s, total=0.037 s; sync files=301, longest=0.003 s, average=0.001 s; distance=4272 kB, estimate=4272 kB; lsn=0/191E930, redo lsn=0/191E930
+2026-12-22 21:14:26.061 UTC [23] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-22 21:14:26.122 UTC [1] LOG:  starting PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-22 21:14:26.122 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-22 21:14:26.122 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-22 21:14:26.125 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-22 21:14:26.132 UTC [39] LOG:  database system was shut down at 2026-12-22 21:14:26 UTC
+2026-12-22 21:14:26.138 UTC [1] LOG:  database system is ready to accept connections
+=== Web initialization log ===
+Database initialized
+[2026-12-22 21:14:31 +0000] [1] [INFO] Starting gunicorn 21.2.0
+[2026-12-22 21:14:31 +0000] [1] [INFO] Listening at: http://0.0.0.0:8080 (1)
+[2026-12-22 21:14:31 +0000] [1] [INFO] Using worker: gthread
+[2026-12-22 21:14:31 +0000] [5] [INFO] Booting worker with pid: 5
+[2026-12-22 21:14:31 +0000] [6] [INFO] Booting worker with pid: 6
+=== Temporary running image IDs ===
+quay.io/ikbal_ismail95/the-wall@sha256:8b1ba15fc0b8b8d0b15eabcfd7df63cbf7d91da1ad6d07990aa22e9c1250253a
+quay.io/kurs/postgresql@sha256:5e1750934d4de30c9718f358e4913e98fa2024c3a86de88e972ba5d5b640d82f
+table= messages
+rows_before_write= 0
+=== Direct Pod HTTP verification ===
+Health response:
+{"pod":"wall-v1-init-web","status":"ok"}
+
+v1 heading:
+    <h1>THE WALL_</h1>
+message=v1-empty-init-20261222T211416Z final_http=200 readback=yes
+            <p>v1-empty-init-20261222T211416Z</p>
+matching_rows_after_write= 1
+V1 RESULT: PASS
+UTC finish: Tue Dec 22 09:14:39 PM UTC 2026
+pod "wall-v1-init-web" deleted from student-ikbal-ismail-lerniastudent-se namespace
+pod "wall-v1-init-db" deleted from student-ikbal-ismail-lerniastudent-se namespace
+service "wall-v1-init-db" deleted from student-ikbal-ismail-lerniastudent-se namespace
+persistentvolumeclaim "wall-v1-init-data" deleted from student-ikbal-ismail-lerniastudent-se namespace
+=== Final state after temporary cleanup: Tue Dec 22 09:14:42 PM UTC 2026 ===
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-db-7f6c4999d6-4pd5r    1/1     Running   0          53m   10.129.2.154   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-8677bd8f6c-8gqbk   1/1     Running   0          53m   10.128.1.55    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+wall-web-8677bd8f6c-jzvbm   1/1     Running   0          53m   10.129.2.155   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+NAME           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+wall-db-data   Bound    pvc-b155da75-e13d-4daf-ab4d-bdb3d8aae8d9   1Gi        RWO            gp3-csi        <unset>                 3h14m

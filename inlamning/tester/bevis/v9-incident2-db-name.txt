@@ -1,0 +1,107 @@
+=== Incident 2 baseline: Tue Dec 22 08:11:32 PM UTC 2026 ===
+Run ID: 20261222T201131Z
+Planned fault: DB_NAME names a nonexistent database.
+Also verifies whether ConfigMap changes affect an already-running process.
+{"DB_HOST":"wall-db","DB_NAME":"walldb","DB_PORT":"5432"}
+{"app":"wall-db"}
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS           AGE
+wall-db   10.129.2.145:5432   126m
+NAME                        READY   STATUS    RESTARTS   AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-777c9d946b-2bhff   1/1     Running   0          38s   10.128.1.53    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+wall-web-777c9d946b-njf6x   1/1     Running   0          49s   10.129.2.151   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+=== Introduce wrong DB_NAME: Tue Dec 22 08:11:33 PM UTC 2026 ===
+configmap/wall-config patched
+ConfigMap DB_NAME after patch: walldb_incident2_missing
+Already-running process DB_NAME: walldb
+Same old process, new SQL connection through wall-db Service: walldb
+A rollout restart is now required for new processes to receive the changed value.
+deployment.apps/wall-web restarted
+=== Fault observations: Tue Dec 22 08:12:40 PM UTC 2026 ===
+Nonexistent database error found=1
+Route HTTP during faulty rollout=200
+This Route result may remain 200 because maxUnavailable=0 keeps old Pods available; record the actual result.
+DB Service selector during fault:
+{"app":"wall-db"}
+DB endpoints during fault:
+Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice
+NAME      ENDPOINTS           AGE
+wall-db   10.129.2.145:5432   127m
+Web Pods during fault:
+NAME                        READY   STATUS    RESTARTS     AGE    IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-777c9d946b-2bhff   1/1     Running   0            105s   10.128.1.53    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+wall-web-777c9d946b-njf6x   1/1     Running   0            116s   10.129.2.151   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-7b6fbf947f-km6j9   0/1     Running   1 (3s ago)   65s    10.129.2.152   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+New Pod names:
+wall-web-7b6fbf947f-km6j9
+New Pod logs:
+--- logs for wall-web-7b6fbf947f-km6j9 ---
+Waiting for database (1/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (1/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (2/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (3/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (4/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (5/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (6/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (7/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (8/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (9/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (10/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (11/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (12/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (13/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (14/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (15/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (16/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (17/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (18/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (19/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (20/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (21/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (22/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (23/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (24/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (25/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (26/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (27/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (28/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (29/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Waiting for database (30/30): connection failed: FATAL:  database "walldb_incident2_missing" does not exist
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/app/app.py", line 193, in initialize
+    raise RuntimeError("Database could not be initialized")
+RuntimeError: Database could not be initialized
+=== Repair DB_NAME and restart: Tue Dec 22 08:12:40 PM UTC 2026 ===
+configmap/wall-config patched
+deployment.apps/wall-web restarted
+Waiting for deployment "wall-web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wall-web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wall-web" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wall-web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wall-web" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wall-web" rollout to finish: 1 old replicas are pending termination...
+deployment "wall-web" successfully rolled out
+=== Repaired state: Tue Dec 22 08:13:06 PM UTC 2026 ===
+{"DB_HOST":"wall-db","DB_NAME":"walldb","DB_PORT":"5432"}
+route_recovered_with_previous_data=1
+post_message=incident2-recovered-20261222T201131Z final_http=200 write_verified=1
+2 total/2 ready/2 updated/2 available
+NAME                        READY   STATUS        RESTARTS      AGE   IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-6889c988f6-jksct   1/1     Running       0             27s   10.129.2.153   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-6889c988f6-xtppc   1/1     Running       0             16s   10.128.1.54    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+wall-web-7b6fbf947f-km6j9   0/1     Terminating   1 (30s ago)   92s   10.129.2.152   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+    <h1>THE WALL_ v2</h1>
+            <p>persist-20261222T191933Z-3</p>
+            <p>persist-20261222T191933Z-2</p>
+            <p>persist-20261222T191933Z-1</p>
+            <p>incident2-recovered-20261222T201131Z</p>
+=== Final post-recovery write verification: Tue Dec 22 08:14:31 PM UTC 2026 ===
+The earlier final_http=502 occurred during Pod termination/startup; this is a separate verification attempt.
+message=incident2-final-write-20261222T201430Z curl_exit=0 final_http=200 html_matches=1 sql_count=1
+            <p>incident2-final-write-20261222T201430Z</p>
+{"DB_HOST":"wall-db","DB_NAME":"walldb","DB_PORT":"5432"}
+NAME                        READY   STATUS    RESTARTS   AGE    IP             NODE                                         NOMINATED NODE   READINESS GATES
+wall-web-6889c988f6-jksct   1/1     Running   0          111s   10.129.2.153   ip-10-0-60-115.eu-north-1.compute.internal   <none>           <none>
+wall-web-6889c988f6-xtppc   1/1     Running   0          100s   10.128.1.54    ip-10-0-7-0.eu-north-1.compute.internal      <none>           <none>
+Evidence note: Incident 2 was accidentally executed twice. This file contains the second run (20261222T201131Z), which passed, plus a later independent write. It does not contain the first run output.
