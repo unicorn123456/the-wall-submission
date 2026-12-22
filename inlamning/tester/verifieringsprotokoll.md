@@ -5,7 +5,7 @@ All times are UTC on 2026-12-22. “Actual” below describes only the saved obs
 | Test | UTC time | Command and access path | Expected | Actual | Evidence file |
 |---|---|---|---|---|---|
 | V1 build/images | 18:59:22 | `podman images`; running-Pod `imageID`; dependency inspection inside web container | Own v1/v2 images, running image ID and documented dependencies | Local v1 `d44ee6e1e083`, v2 `a11f44fcc3b0`; running v2 digest `sha256:98acc187...`; Python 3.11.18, Flask 3.0.0, psycopg 3.1.18, Gunicorn 21.2.0 | `bevis/v1-v4-baseline.txt` |
-| V1 empty-DB startup | Approximately 18:05 | `oc logs deployment/wall-db --tail=80` on the initial empty PVC | PostgreSQL initializes and application can create `messages` | Initialization and PostgreSQL 16.15 readiness were observed in terminal output, but that output has not yet been archived as a separate evidence file | **Evidence gap — original terminal output not yet saved** |
+| V1 isolated empty-DB startup | 2026-12-22 21:14 UTC, run `20261222T211416Z` | `bash inlamning/tester/run-v1-empty-init-isolated.sh`; temporary web Pod → temporary DB Service → PostgreSQL on a new empty PVC; direct Pod port-forward for HTTP | PostgreSQL initializes on empty storage, the application creates `messages`, v1 can read/write, and temporary resources are removed without altering the original PVC | Database logs showed `initdb`, PostgreSQL 16.15 and readiness; web logged `Database initialized`; SQL showed `table=messages` and `rows_before_write=0`; v1 heading was visible; unique POST returned final HTTP 200 with readback; SQL showed `matching_rows_after_write=1`; script recorded `V1 RESULT: PASS`; temporary Pods, Service and PVC were deleted and original `wall-db-data` remained Bound | `bevis/v1-empty-db-init.txt` |
 | V1 final resources | 20:24:36 | `oc get pods`, Deployment/ConfigMap/Service/PVC inspection | Working v2 and required resources after all tests | One Ready DB Pod, two Ready web Pods, v2 image, `DB_NAME=walldb`, correct selector and Bound PVC | `bevis/final-state.txt` |
 | V2 verified HTTPS | 20:37:30 | Browser-independent `curl` through the Route | Successful certificate-verified HTTPS | `/health` returned 200 without `-k` | `bevis/v2-traffic.txt` |
 | V2 HTTP redirect | 20:37:30 | `curl http://$ROUTE/` | HTTP redirects to HTTPS | HTTP 302 with an HTTPS `redirect_url` | `bevis/v2-traffic.txt` |
@@ -36,10 +36,9 @@ All times are UTC on 2026-12-22. “Actual” below describes only the saved obs
 
 ## Open items before claiming completion
 
-1. Archive or repeat the empty-database initialization evidence for V1.
-2. Confirm that Jonas can pull both web images; explicitly confirm Quay Public visibility.
-3. Review all manifests and remove draft test harnesses that are not intended as reproducible instructions.
-4. Complete README, runbook, incident log, this protocol and the 4–6-page PDF report.
-5. Document Jonas’s unexpected incident after the booked exercise.
-6. Backup/restore is proposed, not tested; do not describe it as implemented.
-7. The final application must remain working v2 with no test clients, load generators or intentional faults.
+1. Confirm that Jonas can pull both web images and explicitly confirm Quay Public visibility.
+2. Review all manifests and ensure that only reviewed, reproducible scripts are presented as working instructions.
+3. Finish reviewing the README, runbook, incident log and verification protocol, and export the 4–6-page PDF report.
+4. Document Jonas’s unexpected incident after the booked exercise.
+5. Backup/restore is proposed, not tested; do not describe it as implemented.
+6. Leave the final application running working v2 with no test clients, load generators, temporary PVCs or intentional faults.
