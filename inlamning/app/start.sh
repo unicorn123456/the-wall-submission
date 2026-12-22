@@ -1,4 +1,14 @@
-#!/bin/bash
-set -e
-python -c "from app import initialize; initialize()"
-exec gunicorn -w 2 --bind 0.0.0.0:8080 --access-logfile - --error-logfile - app:app
+#!/bin/sh
+set -eu
+
+python -c 'from app import initialize; initialize()'
+
+exec gunicorn \
+  --worker-class gthread \
+  --workers 2 \
+  --threads 2 \
+  --bind 0.0.0.0:8080 \
+  --timeout 30 \
+  --access-logfile - \
+  --error-logfile - \
+  app:app
