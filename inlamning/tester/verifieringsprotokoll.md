@@ -35,10 +35,8 @@ All times are UTC on 2026-12-22. “Actual” below describes only the saved obs
 | V10 final state | 20:24:36 | Read-only Pod/HPA/Route/PVC/configuration checks | Stable final application | Two Ready web Pods, one Ready DB Pod, HPA 2 replicas at 3%/50%, working v2 and previous messages | `bevis/final-state.txt` |
 
 ## Open items before claiming completion
-
 1. Confirm that Jonas can pull both web images and explicitly confirm Quay Public visibility.
-2. Review all manifests and ensure that only reviewed, reproducible scripts are presented as working instructions.
-3. Finish reviewing the README, runbook, incident log and verification protocol, and export the 4–6-page PDF report.
-4. Document Jonas’s unexpected incident after the booked exercise.
-5. Backup/restore is proposed, not tested; do not describe it as implemented.
-6. Leave the final application running working v2 with no test clients, load generators, temporary PVCs or intentional faults.
+2. Finish the final manifest, script and documentation review before submission.
+3. Document Jonas’s unexpected incident after the booked exercise.
+4. Backup/restore is proposed, not tested; do not describe it as implemented.
+5. Before submission, leave the final application running working v2 with no test clients, load generators, temporary PVCs or intentional faults.
