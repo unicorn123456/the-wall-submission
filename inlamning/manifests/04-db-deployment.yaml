@@ -1,32 +1,3 @@
-Good—the cluster is reachable now and your project is empty. **Do not edit `app.py` yet**; we need the original version for the **v1 image**.
-
-The `.` shortcut is not necessary. Use GitHub’s normal editor:
-
-1. Open the file on GitHub.
-2. Click the **pencil icon ✏️**.
-3. Select all, paste the replacement, and choose **Commit changes… → Commit directly to main**.
-
-## Files that must be fixed before deployment
-
-Only these three are urgent:
-
-1. `manifests/04-db-deployment.yaml` — wrong database image and configuration.
-2. `manifests/06-web-deployment.yaml` — missing probes.
-3. `manifests/08-route.yaml` — missing HTTP→HTTPS redirect.
-
-Keep `09-networkpolicy.yaml` with **only the database policy** for now. Adding a router-only policy for the web Pods would also block your temporary client Pod, breaking test V3.
-
-We’ll do them **one at a time**.
-
-## File 1: replace `04-db-deployment.yaml`
-
-Open this direct edit link:
-
-https://github.com/unicorn123456/the-wall-submission/edit/main/inlamning/manifests/04-db-deployment.yaml
-
-Replace everything with:
-
-```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -122,6 +93,3 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: wall-db-data
-```
-
-Commit that file. **Do not deploy yet.** Reply `done`, and I’ll give you the much shorter next step for the web Deployment.
