@@ -2,9 +2,12 @@ apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
   name: wall-web
+  labels:
+    app.kubernetes.io/part-of: the-wall
 spec:
   to:
     kind: Service
     name: wall-web
   tls:
     termination: edge
+    insecureEdgeTerminationPolicy: Redirect
