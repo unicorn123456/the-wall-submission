@@ -315,6 +315,7 @@ oc exec deployment/wall-db -- \
 Evidence is in `inlamning/tester/bevis/`:
 
 - `v1-v4-baseline.txt`: build IDs, running image digests, dependencies, UIDs, security contexts and environment references.
+- `v1-empty-db-init.txt`: isolated startup test on 2026-12-22 using the v1 image and a temporary new empty PVC. The evidence contains PostgreSQL `initdb` and readiness logs, web `Database initialized`, an empty `messages` table (`rows_before_write=0`), v1 HTTP read/write verification (`final_http=200`), and SQL verification (`matching_rows_after_write=1`). The temporary Pods, Service and PVC were deleted afterward; the original `wall-db-data` remained Bound.
 - `v2-traffic.txt`: verified HTTPS, HTTP redirect, POST and readback.
 - `v3-network.txt`: web-to-database, client-to-web and blocked client-to-database tests.
 - `v5-password-rotation.txt`: password rotation and corrected Service-DNS authentication tests.
@@ -324,11 +325,11 @@ Evidence is in `inlamning/tester/bevis/`:
 - `v9-incident1-service-selector.txt`, `v9-incident2-db-name.txt`: both drift incidents.
 - `v10-recreation.txt`, `final-state.txt`: recreation with preserved data and final state.
 
-Known limitations/status notes to resolve before final submission:
 
-1. The original empty-database `initdb` output was observed in the terminal but has not yet been archived as a separate evidence file. Do not claim that `v1-v4-baseline.txt` contains it.
-2. Quay Public visibility still needs explicit confirmation.
-3. The web interface currently allows anyone who can reach the Route to read and write messages; it has no login system.
-4. A PVC preserves data across Pod replacement but is not a backup. `pg_dump` backup/restore is proposed, not tested.
-5. Some draft test harnesses contained errors. Raw evidence records these errors and transient 502 responses; they are not hidden.
-6. Jonas’s unexpected-incident exercise is still pending and must be documented after it occurs.
+Known limitations and remaining status notes:
+
+1. Quay Public visibility still needs explicit confirmation, and Jonas should be able to pull both web images.
+2. The web interface currently allows anyone who can reach the Route to read and write messages; it has no login system.
+3. A PVC preserves data across Pod replacement but is not a backup. `pg_dump` backup/restore is proposed, not tested.
+4. Some earlier draft test harnesses contained errors. The raw evidence records these errors and transient 502 responses; they are not hidden or presented as clean single-script passes.
+5. Jonas’s unexpected-incident exercise is still pending and must be documented after it occurs.
