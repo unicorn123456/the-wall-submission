@@ -2,6 +2,8 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: wall-web
+  labels:
+    app.kubernetes.io/part-of: the-wall
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
