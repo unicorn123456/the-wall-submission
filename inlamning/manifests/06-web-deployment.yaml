@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: web
-          image: quay.io/ikbalismail95/the-wall:v2
+          image: quay.io/ikbal_ismail95/the-wall:v2
           env:
             - name: DB_HOST
               valueFrom:
